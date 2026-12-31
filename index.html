@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam countdown planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <h1>Exam countdown planner</h1>
+        <section id="auth">
+            <p id="who">Sign in to save your plan to your account.</p>
+            <form id="login">
+                <input id="email" type="email" required placeholder="Email" aria-label="Email">
+                <input id="password" type="password" required minlength="6" placeholder="Password"
+                    aria-label="Password">
+                <button name="in">Sign in</button>
+                <button name="up">Create account</button>
+            </form>
+            <button id="reset" type="button">Forgot password</button>
+            <button id="out" type="button" hidden>Sign out</button>
+            <p id="msg" aria-live="polite"></p>
+        </section>
+
+        <form id="setup">
+            <label>Exam or interview date <input id="date" type="date" required></label>
+            <label>Topics, one per line <textarea id="topics" rows="6" required></textarea></label>
+            <button>Make my plan</button>
+        </form>
+
+        <h2 id="summary"></h2>
+        <div id="plan"></div>
+        <button id="card" type="button">Download my card</button>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="app.js"></script>
+    <script src="card.js"></script>
+    <script src="reminder.js"></script>
+</body>
+
+</html>
